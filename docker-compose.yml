@@ -3,4 +3,4 @@ services:
     image: rabbitmq:4-management
     container_name: rabbit
     hostname: rabbit  # tên node cố định để dữ liệu durable còn sau khi restart
-    ports: ["5672:5672", "15672:15672"]
+    ports: ["127.0.0.1:5672:5672", "127.0.0.1:15672:15672"]  # localhost only: guest/guest must not be reachable from the LAN
