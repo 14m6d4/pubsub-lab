@@ -1,0 +1,6 @@
+services:
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: rabbit
+    hostname: rabbit  # tên node cố định để dữ liệu durable còn sau khi restart
+    ports: ["5672:5672", "15672:15672"]

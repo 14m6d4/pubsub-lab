@@ -1,0 +1,24 @@
+===== Terminal: hoc-phi =====
+$ python tuition.py --naive
+[hoc-phi] đang nghe queue 'amq.gen-1fCH4rpHTKunnjpt27zumw' (naive)...
+^C   (đã tắt)
+$ python tuition.py --naive
+[hoc-phi] đang nghe queue 'amq.gen-nRwRNCjeTUyQGZ1eK7sXFw' (naive)...
+^C   (đã tắt)
+
+===== Terminal: dang-ky =====
+$ python registration.py SV001 INT3105 3
+[dang-ky] đã gửi: {'id': '999b61d4-9e7d-4cc2-8e4e-b9d3ec10f99b', 'ma_sv': 'SV001', 'ma_mon': 'INT3105', 'so_tin_chi': 3}
+$ python registration.py SV001 INT3306 3
+[dang-ky] đã gửi: {'id': '20a6f4ca-356a-48f8-9a6e-2b2403b7abd9', 'ma_sv': 'SV001', 'ma_mon': 'INT3306', 'so_tin_chi': 3}
+$ python registration.py SV001 INT2208 4
+[dang-ky] đã gửi: {'id': 'be0cfc8f-0021-440a-a7e2-0f5c7fc96382', 'ma_sv': 'SV001', 'ma_mon': 'INT2208', 'so_tin_chi': 4}
+$ python registration.py SV001 INT3507 2
+[dang-ky] đã gửi: {'id': 'd3679701-08da-45fd-9841-950270225caf', 'ma_sv': 'SV001', 'ma_mon': 'INT3507', 'so_tin_chi': 2}
+$ python registration.py SV001 INT3401 3
+[dang-ky] đã gửi: {'id': '817f7ffc-8658-443d-98f6-c597806b7bd1', 'ma_sv': 'SV001', 'ma_mon': 'INT3401', 'so_tin_chi': 3}
+
+===== Terminal: rabbitmq =====
+$ docker exec rabbit rabbitmqctl -q list_queues name messages
+(rỗng: queue tạm của Học phí đã bị xoá khi tắt chương trình)
+

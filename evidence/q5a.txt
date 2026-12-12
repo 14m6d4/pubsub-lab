@@ -1,0 +1,13 @@
+===== Terminal: hoc-phi =====
+$ python tuition.py --naive
+[hoc-phi] đang nghe queue 'amq.gen-Wnw-vEwOTjujgFVpCGspzA' (naive)...
+[hoc-phi] SV001 +3 TC (INT3105, mã 9951c96e) -> tổng 3 TC = 1.500.000đ
+[hoc-phi] SV001 +3 TC (INT3105, mã 9951c96e) -> tổng 6 TC = 3.000.000đ
+^C   (đã tắt)
+
+===== Terminal: dang-ky =====
+$ python registration.py SV001 INT3105 3
+[dang-ky] đã gửi: {'id': '9951c96e-29b7-4f59-be25-9d68dcae10da', 'ma_sv': 'SV001', 'ma_mon': 'INT3105', 'so_tin_chi': 3}
+$ python registration.py --resend 9951c96e
+[dang-ky] gửi lại: {'id': '9951c96e-29b7-4f59-be25-9d68dcae10da', 'ma_sv': 'SV001', 'ma_mon': 'INT3105', 'so_tin_chi': 3}
+
