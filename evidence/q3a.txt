@@ -1,22 +1,22 @@
 ===== Terminal: hoc-phi =====
 $ python tuition.py --naive
-[hoc-phi] đang nghe queue 'amq.gen-gU7oDCnCRBS6C-ofuVvixw' (naive)...
+[hoc-phi] đang nghe queue 'amq.gen-Fnc4fRpTQyaC-Cp2BEgKDw' (naive)...
 ^C   (đã tắt)
 $ python tuition.py --naive
-[hoc-phi] đang nghe queue 'amq.gen-pIroD2ZPTge-4jpTl9gR1Q' (naive)...
+[hoc-phi] đang nghe queue 'amq.gen-BKbkHTMxS1yptakGDgYRqw' (naive)...
 ^C   (đã tắt)
 
 ===== Terminal: dang-ky =====
 $ python registration.py SV001 INT3105 3
-[dang-ky] đã gửi: {'id': '607fbb7c-4699-4f7c-bfa0-f9987ba1c424', 'ma_sv': 'SV001', 'ma_mon': 'INT3105', 'so_tin_chi': 3}
+[dang-ky] đã gửi: {'id': 'a3035e85-7fed-4f3d-9824-9cac167c16ae', 'ma_sv': 'SV001', 'ma_mon': 'INT3105', 'so_tin_chi': 3}
 $ python registration.py SV001 INT3306 3
-[dang-ky] đã gửi: {'id': 'a7654edb-3147-4a4a-8dd5-0b00907e96a1', 'ma_sv': 'SV001', 'ma_mon': 'INT3306', 'so_tin_chi': 3}
+[dang-ky] đã gửi: {'id': '1b559f48-41ae-48f2-b272-b1e8c2b5a28d', 'ma_sv': 'SV001', 'ma_mon': 'INT3306', 'so_tin_chi': 3}
 $ python registration.py SV001 INT2208 4
-[dang-ky] đã gửi: {'id': 'ed0d6846-21d1-4f54-b111-cacc13e99d04', 'ma_sv': 'SV001', 'ma_mon': 'INT2208', 'so_tin_chi': 4}
+[dang-ky] đã gửi: {'id': '76334548-284e-401f-9eb4-e8a8f87f2413', 'ma_sv': 'SV001', 'ma_mon': 'INT2208', 'so_tin_chi': 4}
 $ python registration.py SV001 INT3507 2
-[dang-ky] đã gửi: {'id': '4506a726-68e5-4105-bb89-45c7129286cb', 'ma_sv': 'SV001', 'ma_mon': 'INT3507', 'so_tin_chi': 2}
+[dang-ky] đã gửi: {'id': 'd7271c0e-eef5-46ba-9294-00bcd0b995d1', 'ma_sv': 'SV001', 'ma_mon': 'INT3507', 'so_tin_chi': 2}
 $ python registration.py SV001 INT3401 3
-[dang-ky] đã gửi: {'id': 'db9ec314-e0af-4041-ae3c-93ce31010b23', 'ma_sv': 'SV001', 'ma_mon': 'INT3401', 'so_tin_chi': 3}
+[dang-ky] đã gửi: {'id': '9b5f8fd8-56b2-4df7-8d95-efb3af238521', 'ma_sv': 'SV001', 'ma_mon': 'INT3401', 'so_tin_chi': 3}
 
 ===== Terminal: rabbitmq =====
 $ docker exec rabbit rabbitmqctl -q list_queues name messages
