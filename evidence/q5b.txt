@@ -1,22 +1,22 @@
 ===== Terminal: hoc-phi =====
 $ python tuition.py
 [hoc-phi] đang nghe queue 'hoc-phi'...
-[hoc-phi] SV001 +3 TC (INT3105, mã b4e58bb3) -> tổng 3 TC = 1.500.000đ
-[hoc-phi] Bỏ qua thông báo trùng b4e58bb3 (SV001 INT3105)
+[hoc-phi] SV001 +3 TC (INT3105, mã 6ec0d5a3) -> tổng 3 TC = 1.500.000đ
+[hoc-phi] Bỏ qua thông báo trùng 6ec0d5a3 (SV001 INT3105)
 ^C   (đã tắt)
 $ python tuition.py
 [hoc-phi] đang nghe queue 'hoc-phi'...
-[hoc-phi] Bỏ qua thông báo trùng b4e58bb3 (SV001 INT3105)
+[hoc-phi] Bỏ qua thông báo trùng 6ec0d5a3 (SV001 INT3105)
 ^C   (đã tắt)
 
 ===== Terminal: dang-ky =====
 $ python registration.py SV001 INT3105 3
-[dang-ky] đã gửi: {'id': 'b4e58bb3-adba-40ca-845d-ace0ccf2fa4d', 'ma_sv': 'SV001', 'ma_mon': 'INT3105', 'so_tin_chi': 3}
-$ python registration.py --resend b4e58bb3
-[dang-ky] gửi lại: {'id': 'b4e58bb3-adba-40ca-845d-ace0ccf2fa4d', 'ma_sv': 'SV001', 'ma_mon': 'INT3105', 'so_tin_chi': 3}
-$ python registration.py --resend b4e58bb3
-[dang-ky] gửi lại: {'id': 'b4e58bb3-adba-40ca-845d-ace0ccf2fa4d', 'ma_sv': 'SV001', 'ma_mon': 'INT3105', 'so_tin_chi': 3}
+[dang-ky] đã gửi: {'id': '6ec0d5a3-07d0-4fc9-acff-4596aa5ec7a3', 'ma_sv': 'SV001', 'ma_mon': 'INT3105', 'so_tin_chi': 3}
+$ python registration.py --resend 6ec0d5a3
+[dang-ky] gửi lại: {'id': '6ec0d5a3-07d0-4fc9-acff-4596aa5ec7a3', 'ma_sv': 'SV001', 'ma_mon': 'INT3105', 'so_tin_chi': 3}
+$ python registration.py --resend 6ec0d5a3
+[dang-ky] gửi lại: {'id': '6ec0d5a3-07d0-4fc9-acff-4596aa5ec7a3', 'ma_sv': 'SV001', 'ma_mon': 'INT3105', 'so_tin_chi': 3}
 
 ===== Terminal: rabbitmq =====
 $ cat tuition_state.json
-{"processed": ["b4e58bb3-adba-40ca-845d-ace0ccf2fa4d"], "credits": {"SV001": 3}}
+{"credits": {"SV001": 3}, "processed": ["6ec0d5a3-07d0-4fc9-acff-4596aa5ec7a3"]}

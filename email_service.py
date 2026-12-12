@@ -1,7 +1,7 @@
 from common import subscribe
 
 
-def handle(tb, naive):
+def handle(tb):
     print(f"[email] Đã gửi email cho SV {tb['ma_sv']}: đăng ký môn {tb['ma_mon']} thành công (mã {tb['id'][:8]})")
 
 

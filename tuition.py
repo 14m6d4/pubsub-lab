@@ -1,31 +1,45 @@
-"""Add credits x price per student. The default version deduplicates by notification id, persisted to a file."""
+"""Add credits x price per student. The default version deduplicates by notification id, persisted to a file.
+
+--naive: no dedup and no state file (starts from zero every run), to reproduce Q3/Q5.
+"""
 import json
 import os
+import sys
 
 from common import subscribe
 
 PRICE_PER_CREDIT = 500_000
 STATE = "tuition_state.json"
+NAIVE = "--naive" in sys.argv
 
-if os.path.exists(STATE):
+credits = {}  # student id -> total credits
+processed = set()  # notification ids already counted
+if not NAIVE and os.path.exists(STATE):
     with open(STATE, encoding="utf-8") as f:
-        state = json.load(f)
-else:
-    state = {"processed": [], "credits": {}}
+        saved = json.load(f)
+    credits, processed = saved["credits"], set(saved["processed"])
 
 
-def handle(tb, naive):
-    if not naive and tb["id"] in state["processed"]:
+def save():
+    # ponytail: whole state rewritten per message, fine for a lab; use a DB table with a unique id column at scale
+    tmp = STATE + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump({"credits": credits, "processed": sorted(processed)}, f)
+    os.replace(tmp, STATE)  # atomic: a crash mid-write never leaves a corrupt state file
+
+
+def handle(tb):
+    if not NAIVE and tb["id"] in processed:
         print(f"[hoc-phi] Bỏ qua thông báo trùng {tb['id'][:8]} ({tb['ma_sv']} {tb['ma_mon']})")
         return
     sv = tb["ma_sv"]
-    state["credits"][sv] = state["credits"].get(sv, 0) + tb["so_tin_chi"]
-    state["processed"].append(tb["id"])
-    if not naive:  # save state first, ack afterwards (in common.py)
-        with open(STATE, "w", encoding="utf-8") as f:
-            json.dump(state, f)
-    total = f"{state['credits'][sv] * PRICE_PER_CREDIT:,}".replace(",", ".")
-    print(f"[hoc-phi] {sv} +{tb['so_tin_chi']} TC ({tb['ma_mon']}, mã {tb['id'][:8]}) -> tổng {state['credits'][sv]} TC = {total}đ")
+    credits[sv] = credits.get(sv, 0) + tb["so_tin_chi"]
+    processed.add(tb["id"])
+    if not NAIVE:
+        save()  # save first; common.py acks only after handle() returns
+    total = f"{credits[sv] * PRICE_PER_CREDIT:,}".replace(",", ".")
+    print(f"[hoc-phi] {sv} +{tb['so_tin_chi']} TC ({tb['ma_mon']}, mã {tb['id'][:8]}) -> tổng {credits[sv]} TC = {total}đ")
 
 
-subscribe("hoc-phi", handle)
+if __name__ == "__main__":
+    subscribe("hoc-phi", handle)

@@ -25,6 +25,7 @@ registration ──► exchange "dang-ky" (fanout) ──┬─► queue email  
 ```bash
 docker compose up -d                 # RabbitMQ, web UI: http://localhost:15672 (guest/guest)
 pip install -r requirements.txt
+python test_tuition.py               # tự kiểm tra: thông báo trùng chỉ được cộng 1 lần
 
 python email_service.py              # mỗi subscriber một terminal
 python tuition.py
@@ -36,9 +37,9 @@ python registration.py --resend <mã> # gửi lại thông báo cũ (lấy mã t
 Mặc định là bản **đã sửa**: queue durable, message persistent, ack thủ công, Học phí chống trùng theo mã thông báo (lưu trong `tuition_state.json`). Hai cờ dùng để tái hiện lỗi:
 
 - `--queue <tên>`: dùng chung một queue thay vì queue riêng (câu 2)
-- `--naive`: queue tạm (exclusive, mất khi tắt chương trình) + auto-ack + không chống trùng (câu 3, 5)
+- `--naive`: queue tạm (exclusive, mất khi tắt chương trình) + auto-ack + không chống trùng, không đọc/ghi file trạng thái (câu 3, 5)
 
-Ảnh trong `evidence/` được dựng từ output thật của các chương trình (log gốc ở `evidence/*.txt`). Ảnh `*-ui.png` là trang quản trị RabbitMQ chụp lúc chạy.
+Ảnh trong `evidence/` được dựng từ output thật của các chương trình (log gốc ở `evidence/*.txt`). Ảnh `*-ui.png` là trang quản trị RabbitMQ chụp lúc chạy. Mỗi kịch bản chạy trên trạng thái sạch: trước mỗi câu đã xoá các queue và file `sent.jsonl`, `tuition_state.json` của lần chạy trước. Dòng bắt đầu bằng `# chú thích` là ghi chú thêm, không phải output.
 
 ## Trả lời câu hỏi
 
@@ -59,7 +60,7 @@ Lý do: exchange chỉ chép message vào từng **queue**, còn bên trong mộ
 
 ### 3. Tắt Học phí, đăng ký 5 môn rồi bật lại: Học phí có nhận đủ 5 không? Nếu mất thì sửa thế nào?
 
-**Bản naive: mất cả 5.** Học phí dùng queue tạm (exclusive, tên ngẫu nhiên `amq.gen-...`). Khi chương trình tắt, queue bị xoá. Lúc gửi 5 thông báo, fanout không có queue nào của Học phí để chép vào nên RabbitMQ bỏ luôn message. Bật lại thì Học phí tạo queue mới, rỗng.
+**Bản naive: mất cả 5.** Học phí dùng queue tạm (exclusive, tên ngẫu nhiên `amq.gen-...`). Khi chương trình tắt, queue bị xoá. Lúc gửi 5 thông báo, fanout không có queue nào của Học phí để chép vào nên RabbitMQ bỏ luôn message. Bật lại thì Học phí tạo queue mới, rỗng (lệnh `list_queues` lúc Học phí tắt không in ra queue nào).
 
 ![Câu 3 - bản naive](evidence/q3a.png)
 
@@ -68,6 +69,8 @@ Lý do: exchange chỉ chép message vào từng **queue**, còn bên trong mộ
 - **Queue có tên cố định, durable** (`hoc-phi`): queue vẫn tồn tại khi Học phí tắt, nên message nằm chờ trong queue (ảnh UI: `hoc-phi` có 5 message *Ready*).
 - **Message persistent** (`delivery_mode=2`) + queue durable: message còn nguyên kể cả khi **RabbitMQ khởi động lại** (`docker restart rabbit` xong vẫn còn 5).
 - **Ack thủ công**: chỉ ack sau khi xử lý xong. Nếu Học phí chết giữa chừng, message chưa ack sẽ được giao lại thay vì mất.
+
+Điều kiện: queue `hoc-phi` phải được khai báo và bind vào exchange **trước** khi có thông báo, tức là Học phí đã chạy ít nhất một lần (hoặc queue được tạo sẵn khi triển khai). Thông báo gửi lúc queue chưa tồn tại thì fanout không có chỗ để chép, nên vẫn mất.
 
 ![Câu 3 - bản đã sửa](evidence/q3b.png)
 ![Câu 3 - RabbitMQ UI: 5 message chờ trong queue hoc-phi](evidence/q3-ui.png)
@@ -80,10 +83,10 @@ Lý do: exchange chỉ chép message vào từng **queue**, còn bên trong mộ
 
 ### 5. Một thông báo bị gửi 2 lần: học phí có bị cộng 2 lần không? Sửa thế nào?
 
-**Bản naive: có, bị cộng 2 lần** (3 TC thành 6 TC = 3.000.000đ). RabbitMQ đảm bảo giao "ít nhất một lần" (at-least-once), nên trùng có thể xảy ra: publisher gửi lại, hoặc consumer xử lý xong nhưng chết trước khi kịp ack. Học phí cộng tiền mỗi lần nhận nên không idempotent.
+**Bản naive: có, bị cộng 2 lần** (3 TC thành 6 TC = 3.000.000đ). Trong ảnh, bản trùng đến từ **publisher gửi lại** (`--resend`, cùng mã). Ngoài ra, khi dùng ack thủ công để không mất message (câu 3), RabbitMQ giao theo kiểu "ít nhất một lần" (at-least-once): consumer xử lý xong nhưng chết trước khi kịp ack thì broker sẽ giao lại. Tức là sửa câu 3 xong thì trùng là chuyện chắc chắn gặp. Học phí cộng tiền mỗi lần nhận nên không idempotent.
 
 ![Câu 5 - bản naive](evidence/q5a.png)
 
-**Cách sửa: làm subscriber idempotent.** Mỗi thông báo có `id` riêng. Học phí lưu tập `id` đã xử lý **cùng lúc** với số tín chỉ vào `tuition_state.json`, và chỉ ack **sau khi** đã lưu. Gặp `id` đã có thì bỏ qua. Vì lưu ra file nên vẫn chống trùng được sau khi Học phí khởi động lại. Email và TKB không cần sửa: thêm một môn đã có vào TKB thì không đổi gì, còn gửi email trùng chỉ gây phiền chứ không sai dữ liệu.
+**Cách sửa: làm subscriber idempotent.** Mỗi thông báo có `id` riêng. Học phí lưu tập `id` đã xử lý **cùng lúc** với số tín chỉ vào `tuition_state.json` (ghi atomic qua file tạm + `os.replace`), và chỉ ack **sau khi** đã lưu. Gặp `id` đã có thì bỏ qua. Vì lưu ra file nên vẫn chống trùng được sau khi Học phí khởi động lại. Email và TKB không cần sửa: thêm một môn đã có vào TKB thì không đổi gì (in "Đã có ..."), còn gửi email trùng chỉ gây phiền chứ không sai dữ liệu. `test_tuition.py` kiểm tra lại việc chống trùng, kể cả sau khi khởi động lại.
 
 ![Câu 5 - bản đã sửa](evidence/q5b.png)

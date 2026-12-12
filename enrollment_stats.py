@@ -6,7 +6,7 @@ from common import subscribe
 students = defaultdict(set)  # course id -> set of student ids
 
 
-def handle(tb, naive):
+def handle(tb):
     students[tb["ma_mon"]].add(tb["ma_sv"])
     print(f"[thong-ke] Sĩ số: { {c: len(s) for c, s in sorted(students.items())} }")
 

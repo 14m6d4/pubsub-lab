@@ -4,24 +4,24 @@ $ python tuition.py
 ^C   (đã tắt)
 $ python tuition.py
 [hoc-phi] đang nghe queue 'hoc-phi'...
-[hoc-phi] SV001 +3 TC (INT3105, mã 261183b5) -> tổng 3 TC = 1.500.000đ
-[hoc-phi] SV001 +3 TC (INT3306, mã 310a47ab) -> tổng 6 TC = 3.000.000đ
-[hoc-phi] SV001 +4 TC (INT2208, mã e8389680) -> tổng 10 TC = 5.000.000đ
-[hoc-phi] SV001 +2 TC (INT3507, mã 0d4c1b18) -> tổng 12 TC = 6.000.000đ
-[hoc-phi] SV001 +3 TC (INT3401, mã 35f9729e) -> tổng 15 TC = 7.500.000đ
+[hoc-phi] SV001 +3 TC (INT3105, mã 62f239c2) -> tổng 3 TC = 1.500.000đ
+[hoc-phi] SV001 +3 TC (INT3306, mã 54c4b18f) -> tổng 6 TC = 3.000.000đ
+[hoc-phi] SV001 +4 TC (INT2208, mã 3296cdcd) -> tổng 10 TC = 5.000.000đ
+[hoc-phi] SV001 +2 TC (INT3507, mã 56ce2c3b) -> tổng 12 TC = 6.000.000đ
+[hoc-phi] SV001 +3 TC (INT3401, mã f1bd4b34) -> tổng 15 TC = 7.500.000đ
 ^C   (đã tắt)
 
 ===== Terminal: dang-ky =====
 $ python registration.py SV001 INT3105 3
-[dang-ky] đã gửi: {'id': '261183b5-d067-41a2-b5e5-836289d9abb0', 'ma_sv': 'SV001', 'ma_mon': 'INT3105', 'so_tin_chi': 3}
+[dang-ky] đã gửi: {'id': '62f239c2-6a7e-44f5-b08d-8c25b1da03be', 'ma_sv': 'SV001', 'ma_mon': 'INT3105', 'so_tin_chi': 3}
 $ python registration.py SV001 INT3306 3
-[dang-ky] đã gửi: {'id': '310a47ab-fd30-41ff-ab22-295c7c5c132f', 'ma_sv': 'SV001', 'ma_mon': 'INT3306', 'so_tin_chi': 3}
+[dang-ky] đã gửi: {'id': '54c4b18f-aed0-43ce-8442-60aa39c738b6', 'ma_sv': 'SV001', 'ma_mon': 'INT3306', 'so_tin_chi': 3}
 $ python registration.py SV001 INT2208 4
-[dang-ky] đã gửi: {'id': 'e8389680-64c6-4d40-b077-d9662916c0d8', 'ma_sv': 'SV001', 'ma_mon': 'INT2208', 'so_tin_chi': 4}
+[dang-ky] đã gửi: {'id': '3296cdcd-449d-490b-8edb-9a0a4b80dd54', 'ma_sv': 'SV001', 'ma_mon': 'INT2208', 'so_tin_chi': 4}
 $ python registration.py SV001 INT3507 2
-[dang-ky] đã gửi: {'id': '0d4c1b18-2624-4803-b60b-0c57f8a8e114', 'ma_sv': 'SV001', 'ma_mon': 'INT3507', 'so_tin_chi': 2}
+[dang-ky] đã gửi: {'id': '56ce2c3b-2944-4bdc-9ac9-6de226481647', 'ma_sv': 'SV001', 'ma_mon': 'INT3507', 'so_tin_chi': 2}
 $ python registration.py SV001 INT3401 3
-[dang-ky] đã gửi: {'id': '35f9729e-82f2-4738-b25a-9cd9ad35442c', 'ma_sv': 'SV001', 'ma_mon': 'INT3401', 'so_tin_chi': 3}
+[dang-ky] đã gửi: {'id': 'f1bd4b34-569b-4bbe-8dc3-6fff93e247de', 'ma_sv': 'SV001', 'ma_mon': 'INT3401', 'so_tin_chi': 3}
 
 ===== Terminal: rabbitmq =====
 $ docker exec rabbit rabbitmqctl -q list_queues name messages

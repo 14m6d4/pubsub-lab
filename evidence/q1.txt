@@ -1,13 +1,13 @@
 ===== Terminal: email =====
 $ python email_service.py
 [email] đang nghe queue 'email'...
-[email] Đã gửi email cho SV SV001: đăng ký môn INT3105 thành công (mã d4491637)
+[email] Đã gửi email cho SV SV001: đăng ký môn INT3105 thành công (mã 96a6b489)
 ^C   (đã tắt)
 
 ===== Terminal: hoc-phi =====
 $ python tuition.py
 [hoc-phi] đang nghe queue 'hoc-phi'...
-[hoc-phi] SV001 +3 TC (INT3105, mã d4491637) -> tổng 3 TC = 1.500.000đ
+[hoc-phi] SV001 +3 TC (INT3105, mã 96a6b489) -> tổng 3 TC = 1.500.000đ
 ^C   (đã tắt)
 
 ===== Terminal: tkb =====
@@ -18,5 +18,5 @@ $ python timetable.py
 
 ===== Terminal: dang-ky =====
 $ python registration.py SV001 INT3105 3
-[dang-ky] đã gửi: {'id': 'd4491637-f6c5-49b9-9352-1be2b0758663', 'ma_sv': 'SV001', 'ma_mon': 'INT3105', 'so_tin_chi': 3}
+[dang-ky] đã gửi: {'id': '96a6b489-7499-4876-bde0-985661fd849a', 'ma_sv': 'SV001', 'ma_mon': 'INT3105', 'so_tin_chi': 3}
 

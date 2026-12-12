@@ -18,7 +18,7 @@ def declare_exchange(ch):
 
 
 def subscribe(default_queue, handle):
-    """Consume notifications and call handle(tb, naive) for each one.
+    """Consume notifications and call handle(tb) for each one.
 
     CLI flags:
       --queue NAME  use queue NAME instead of the subscriber's own queue (Q2: several programs share one queue)
@@ -38,7 +38,7 @@ def subscribe(default_queue, handle):
     ch.basic_qos(prefetch_count=1)
 
     def on_message(ch, method, props, body):
-        handle(json.loads(body), naive)
+        handle(json.loads(body))
         if not naive:
             ch.basic_ack(method.delivery_tag)  # ack only after processing: if we die midway, the broker redelivers
 
